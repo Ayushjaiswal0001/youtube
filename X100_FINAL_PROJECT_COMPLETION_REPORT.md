@@ -1,8 +1,8 @@
 # X100 final project completion report
 
-Audit date: 2026-11-29
+Audit date: 2026-11-29 (Natkhat-only production refresh)
 Repository: Ayushjaiswal0001/youtube, checkout D:\X100-youtube
-Code main SHA at the current verification snapshot: 2565830733eb7df55eb52877681523c780de3179
+Code main SHA before this Natkhat closeout PR: d11233942573cf2d652f781377e7d87f336c9b0a
 Focused source/content commits: 7d6ffe07c59300d52fa6d1d07d221c67d32b6c97 and 528ec22943c896a2626b4877ddaaa1f035480534 on codex/fix-joblock-ownership
 This report preserves earlier audit history and adds the current operational state below. GitHub reads and writes for this closeout used `Ayushjaiswal0001` only.
 
@@ -30,6 +30,16 @@ events even when the workflow remains enabled. Here the workflows and cron files
 default branch and GitHub API access works, but the scheduler's specific cause remains **NOT VERIFIED**.
 See [GitHub workflow troubleshooting](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)
 and [scheduled workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows).
+
+### Natkhat Toons — fresh production state, 2026-11-29
+
+Natkhat's scheduled workflow is active (workflow ID `425309829`) with cron `29 10 * * *` UTC (`15:59 IST`) and an intended `18:00 IST` YouTube release. The channel policy enables scheduled private uploads, forces made-for-kids, and forbids public uploads. The three Natkhat OAuth secret names are present in repository settings; secret values were not read. The repository has no Actions variables, and the latest Natkhat run's emergency-stop check passed.
+
+The latest Natkhat run is scheduled run `46175238901`, created at `2026-11-28T18:19:36Z` on SHA `6c9be1f95166df87220cac879aa68b9fa9fe8f12`, before the current main camera fix. Its Short rendered but failed the publish gate: 23/24 checks passed, with 385 required-subject frames cropped across opening and wide-finish shots. Its Long rendered and passed 25/25 gate checks, but the delayed run had missed its release window; publishing policy skipped credentials, upload, and scheduling. The run produced no YouTube ID, stored `publishAt`, or upload-ledger entry. A fresh workflow-history query found no Nov 29 Natkhat run. The next nominal trigger is Nov 30 at 15:59 IST. No manual production workflow was dispatched.
+
+On current main `d11233942573cf2d652f781377e7d87f336c9b0a`, an isolated upload-disabled rerender of `natkhat-haveli-e4` passed 24/24 technical QC at 1080×1920, 30 fps and 31.667 seconds, with zero required-subject crop frames. The visually inspected contact sheet shows the key action and readable Devanagari captions; Gappu's close-up exclusion is deliberate and only reported as a warning. This local render is not an upload or schedule record.
+
+The Natkhat content bank now has six Short plans and six 16:9 Long plans. Each Long plan has 18 scenes and 192–213 Hindi words; all six scripts/stories build, use recognized character poses, and produce shot plans with zero continuity warnings. The next isolated availability results are Short `natkhat-haveli-e4` and Long `natkhat-haveli-stage-e1`. Full release acceptance remains pending a genuine scheduled cycle with YouTube IDs, correct channel/read-back schedules, ledger verification, and a second consecutive successful cycle.
 
 A read-only YouTube scan verified the configured identity for each channel and inspected up to 50 recent
 uploads per channel. No future `publishAt` appeared among those records. Academic `CPHaFFnSkuw` is public

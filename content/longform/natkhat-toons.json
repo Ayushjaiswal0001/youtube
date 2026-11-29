@@ -1,6 +1,6 @@
 {
   "batch_id": "longform-natkhat-toons-01",
-  "created_at": "2026-11-21T00:00:00+00:00",
+  "created_at": "2026-11-21T05:30:00+05:30",
   "format": "long",
   "channels": {
     "natkhat-toons": [
@@ -68,7 +68,7 @@
             "n": 4,
             "speaker": "chiku",
             "line": "अरे! खिड़की की सील पर कुछ चमक रहा है।",
-            "chiku_pose": "hands_on_hips",
+            "chiku_pose": "boast_proud",
             "gappu_pose": "observing",
             "camera": "auto",
             "bg": "haunted_haveli",
@@ -92,7 +92,7 @@
             "n": 6,
             "speaker": "gappu",
             "line": "यह चाबी तो हवेली के ताले की है। मुझे दो, मैं देखता हूँ।",
-            "chiku_pose": "observing",
+            "chiku_pose": "idle",
             "gappu_pose": "laughing_point",
             "camera": "auto",
             "bg": "haunted_haveli",
@@ -120,7 +120,7 @@
             "n": 8,
             "speaker": "gappu",
             "line": "चाबी है, भूत नहीं। चलो दरवाज़ा खोलें।",
-            "chiku_pose": "observing",
+            "chiku_pose": "idle",
             "gappu_pose": "hands_on_hips",
             "camera": "auto",
             "bg": "haunted_haveli",
@@ -150,7 +150,7 @@
             "n": 11,
             "speaker": "gappu",
             "line": "तुमने भूत पकड़ने की बात कही थी, तुम आगे जाओ।",
-            "chiku_pose": "facepalm",
+            "chiku_pose": "embarrassed_smile",
             "gappu_pose": "satisfied_nod",
             "camera": "auto",
             "bg": "haunted_haveli",
@@ -159,12 +159,1092 @@
           {
             "n": 12,
             "speaker": "narrator",
-            "line": "अगली बार: चाबी कौन सा दरवाज़ा खोलेगी? जानने के लिए जुड़े रहिए।",
+            "line": "दरवाज़ा खुला तो छत पर चाँदनी फैली थी; वहाँ कोई भूत नहीं था।",
             "chiku_pose": "excited_jump",
             "gappu_pose": "observing",
             "camera": "auto",
             "bg": "haunted_haveli",
             "sfx": "pop"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "पास में एक टूटी घड़ी और छोटा संदूक चुपचाप रखे थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "haunted_haveli",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "घड़ी की सुई खुद क्यों हिल रही है? क्या फिर कोई भूत है?",
+            "chiku_pose": "shocked_freeze",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "haunted_haveli",
+            "sfx": "boing"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "पहले खिड़की की हवा देखो; पर्दा उसी दिशा में फड़फड़ा रहा है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "haunted_haveli",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "गप्पू ने टूटी खिड़की बंद की, और सीटी जैसी आवाज़ थम गई।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "haunted_haveli",
+            "sfx": "ding"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "अरे, आवाज़ तो हवा की थी! आज का डर समझ में आ गया।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "haunted_haveli",
+            "sfx": "pop"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "दोनों ने चाबी संभाली, रहस्य सुलझाया और चाँदनी में घर लौटे।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "success_ding"
+          }
+        ],
+        "director": "auto"
+      },
+      {
+        "id": "natkhat-jugnu-stage-e1",
+        "format": "long",
+        "engine": "stage",
+        "series": "jungle_adventure",
+        "series_title": "नटखट दुनिया की नई कहानियाँ",
+        "episode": 1,
+        "slot": "pm",
+        "kicker": "नटखट टून्स",
+        "title": "जुगनुओं का शांत रास्ता",
+        "topic": "help fireflies find a quiet route back to the garden without catching or disturbing them",
+        "hook": "रात की छत पर टिमटिमाती रोशनी चीकू को बुलाती है, लेकिन गप्पू पहले ध्यान से देखता है।",
+        "moral": "सुंदर चीज़ों की मदद कभी-कभी उन्हें दूर से सुरक्षित रहने देना है।",
+        "tags": [
+          "natkhat toons",
+          "hindi cartoon",
+          "chiku gappu",
+          "kids story",
+          "long episode"
+        ],
+        "scenes": [
+          {
+            "n": 1,
+            "speaker": "narrator",
+            "line": "गाँव की छत पर रात उतर आई थी; बगीचे के पास छोटी रोशनियाँ टिमटिमा रही थीं।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 2,
+            "speaker": "chiku",
+            "line": "गप्पू, क्या तारे आज जमीन पर उतर आए हैं?",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 3,
+            "speaker": "gappu",
+            "line": "ये जुगनू हैं; इन्हें दूर से देखना और रास्ता देना अच्छा लगता है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 4,
+            "speaker": "narrator",
+            "line": "घर की तेज रोशनी में कई जुगनू गोल-गोल घूम रहे थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 5,
+            "speaker": "chiku",
+            "line": "ये पेड़ों तक क्यों नहीं जा रहे? क्या हम इन्हें राह दिखाएँ?",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 6,
+            "speaker": "gappu",
+            "line": "पहले सोचें कि हमारी तेज रोशनी इन्हें रोक तो नहीं रही।",
+            "chiku_pose": "idle",
+            "gappu_pose": "skeptical_eyebrow",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 7,
+            "speaker": "narrator",
+            "line": "दोनों ने छत से बगीचे की ओर देखा; पेड़ों की छाँव शांत थी।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 8,
+            "speaker": "chiku",
+            "line": "अगर हम बत्ती धीमी करें, तो शायद उन्हें रास्ता दिखे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 9,
+            "speaker": "gappu",
+            "line": "हाँ, थोड़ी देर अँधेरे में बैठकर देख सकते हैं।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 10,
+            "speaker": "narrator",
+            "line": "चीकू ने घरवालों से रोशनी धीमी करने को कहा; दोनों चुपचाप बैठे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 11,
+            "speaker": "chiku",
+            "line": "अब छोटे-छोटे संकेत दिख रहे हैं; मैं धीरे से बैठा रहूँगा।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 12,
+            "speaker": "gappu",
+            "line": "जुगनू चमककर एक-दूसरे को खोजते हैं; उन्हें अपना समय दो।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "कुछ पल बाद रोशनियाँ बगीचे की तरफ मुड़ने लगीं।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "वाह, रास्ता मिल गया! मैं ताली नहीं बजाऊँगा, ताकि वे न घबराएँ।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "शांत रहना भी मदद है; हर मदद हाथ से नहीं होती।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "पेड़ों के ऊपर जुगनुओं की छोटी टोली चमकती हुई फैल गई।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "आज सीखा कि सुंदर चीज़ों को पकड़ना नहीं, सुरक्षित रहने देना है।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "दोनों मुस्कराए; रात शांत रही और जुगनू अपने बगीचे में चमकते रहे।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "success_ding"
+          }
+        ],
+        "director": "auto"
+      },
+      {
+        "id": "natkhat-chhaya-stage-e1",
+        "format": "long",
+        "engine": "stage",
+        "series": "science_and_nature",
+        "series_title": "नटखट दुनिया की नई कहानियाँ",
+        "episode": 2,
+        "slot": "pm",
+        "kicker": "नटखट टून्स",
+        "title": "परछाईं की छोटी घड़ी",
+        "topic": "use changing shadows and cloud cover to plan a safe playtime",
+        "hook": "लंबी होती परछाईं देखकर चीकू समझता है कि सूरज चल पड़ा, फिर दोनों संकेत ध्यान से पढ़ते हैं।",
+        "moral": "अंदाज़ा लगाने से पहले आसपास के संकेत देखो।",
+        "tags": [
+          "natkhat toons",
+          "hindi cartoon",
+          "chiku gappu",
+          "kids story",
+          "long episode"
+        ],
+        "scenes": [
+          {
+            "n": 1,
+            "speaker": "narrator",
+            "line": "सुबह खेल का समय तय करना था, पर बादल सूरज को ढक रहे थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 2,
+            "speaker": "chiku",
+            "line": "हम देर से आए या सूरज जल्दी चला गया?",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 3,
+            "speaker": "gappu",
+            "line": "आओ छाया देखें; सुबह और दोपहर में उसका आकार बदलता है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 4,
+            "speaker": "narrator",
+            "line": "चीकू ने अपने हाथ की छाया देखी, जो जमीन पर लंबी थी।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 5,
+            "speaker": "chiku",
+            "line": "मेरी छाया इतनी लंबी है जैसे दूसरा चीकू मेरे पीछे चल रहा हो!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "boing"
+          },
+          {
+            "n": 6,
+            "speaker": "gappu",
+            "line": "सूरज नीचे हो तो छाया लंबी, और ऊपर हो तो छोटी होती है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 7,
+            "speaker": "narrator",
+            "line": "दोनों ने पेड़ की छाया देखी और मैदान में उसकी जगह याद रखी।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 8,
+            "speaker": "chiku",
+            "line": "जब छाया छोटी होगी, क्या हमारा दोपहर वाला खेल शुरू होगा?",
+            "chiku_pose": "idle",
+            "gappu_pose": "skeptical_eyebrow",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 9,
+            "speaker": "gappu",
+            "line": "पहले बादल छँटने दो; बादल छाया को छिपा भी सकता है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 10,
+            "speaker": "narrator",
+            "line": "कुछ देर बाद बादल हटे, और पेड़ की छाया बदल चुकी थी।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 11,
+            "speaker": "chiku",
+            "line": "अब छाया छोटी हो रही है; हमारा समय पास आ रहा है!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 12,
+            "speaker": "gappu",
+            "line": "घड़ी नहीं, आसमान ने संकेत दिया; चलो दोस्तों को बुलाएँ।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "riverbank",
+            "sfx": "ding"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "वे खुले मैदान में पहुँचे, जहाँ उनके दोस्त खेल शुरू करने को तैयार थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "riverbank",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "मैंने सोचा था छाया हमें उलझाएगी, पर हमने ध्यान से देखा।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "boing"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "एक संकेत पूरा जवाब नहीं होता; मौसम को भी देखना पड़ता है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "बादल फिर आए तो दोनों ने समय का अंदाज़ा रोक दिया।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "पहले छाया, फिर बादल—हमारी योजना अब समझदारी वाली है!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "दोस्त समय पर खेले; चीकू और गप्पू ने प्रकृति के संकेतों पर भरोसा करना सीखा।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "success_ding"
+          }
+        ],
+        "director": "auto"
+      },
+      {
+        "id": "natkhat-aam-stage-e1",
+        "format": "long",
+        "engine": "stage",
+        "series": "friendship",
+        "series_title": "नटखट दुनिया की नई कहानियाँ",
+        "episode": 3,
+        "slot": "pm",
+        "kicker": "नटखट टून्स",
+        "title": "आम की आख़िरी टोकरी",
+        "topic": "share naturally fallen ripe mangoes fairly and leave unripe fruit on the tree",
+        "hook": "पके आम कम हैं और दोस्त ज़्यादा; चीकू को जल्दी करने के बजाय बाँटने का तरीका खोजना होगा।",
+        "moral": "धैर्य और निष्पक्ष बाँटने से खुशी सब तक पहुँचती है।",
+        "tags": [
+          "natkhat toons",
+          "hindi cartoon",
+          "chiku gappu",
+          "kids story",
+          "long episode"
+        ],
+        "scenes": [
+          {
+            "n": 1,
+            "speaker": "narrator",
+            "line": "सुबह जंगल की साफ़ जगह में पके आम गिरे थे, और दोस्त इकट्ठा थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 2,
+            "speaker": "chiku",
+            "line": "वाह! मैं सबसे बड़ा आम पहले ले लूँ?",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "skeptical_eyebrow",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 3,
+            "speaker": "gappu",
+            "line": "रुको, पहले गिनते हैं; फिर सबके लिए ठीक तरीका चुनेंगे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 4,
+            "speaker": "narrator",
+            "line": "गिनती में चार पके आम निकले, जबकि बाँटने वाले दोस्त छह थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 5,
+            "speaker": "chiku",
+            "line": "चार आम और छह दोस्त? यह गणित तो मुझे पसंद नहीं!",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "boing"
+          },
+          {
+            "n": 6,
+            "speaker": "gappu",
+            "line": "पेड़ पर कच्चे फल छोड़ देते हैं; उन्हें पकने का समय चाहिए।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 7,
+            "speaker": "narrator",
+            "line": "दोनों ने जमीन पर गिरे पके फलों तक ही हाथ बढ़ाया।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "ding"
+          },
+          {
+            "n": 8,
+            "speaker": "chiku",
+            "line": "मैं जल्दी में ज़्यादा उठा लेता; अच्छा हुआ हमने पहले सोचा।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 9,
+            "speaker": "gappu",
+            "line": "चलो, दोस्तों से पूछें कि इंतज़ार करते हुए क्या खेलें।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 10,
+            "speaker": "narrator",
+            "line": "सबने मिलकर छाया में कहानी सुनाई और पेड़ को बिना हिलाए इंतज़ार किया।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 11,
+            "speaker": "chiku",
+            "line": "देखो, एक और पका आम अपने आप नीचे गिरा!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 12,
+            "speaker": "gappu",
+            "line": "अभी पाँच हुए; हम फिर गिनेंगे, किसी को धक्का नहीं देना।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "थोड़ी देर बाद छठा आम भी गिरा, और सब खुशी से मुस्कराए।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "success_ding"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "अब छह दोस्त, छह पके आम; पहले सबको एक-एक मिलेगा।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "और जो बचें, उन्हें बाद में बाँटेंगे; कोई जल्दी नहीं करेगा।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "दोस्तों ने फल बाँटे और पेड़ पर लगे छोटे आमों को सुरक्षित छोड़ा।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "सबके साथ खाने में आम सचमुच और मीठा लग रहा है।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "चीकू ने सीखा कि धैर्य से बाँटी खुशी सबको पूरी लगती है।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "success_ding"
+          }
+        ],
+        "director": "auto"
+      },
+      {
+        "id": "natkhat-barish-stage-e1",
+        "format": "long",
+        "engine": "stage",
+        "series": "music_and_friendship",
+        "series_title": "नटखट दुनिया की नई कहानियाँ",
+        "episode": 4,
+        "slot": "pm",
+        "kicker": "नटखट टून्स",
+        "title": "बारिश की ताल",
+        "topic": "turn a gentle rain shower into a quiet rhythm game while staying safely sheltered",
+        "hook": "छत पर गिरती बूँदें अलग-अलग ताल बजाती हैं; चीकू जल्दबाज़ी करता है, गप्पू उसे ध्यान से सुनना सिखाता है।",
+        "moral": "सुरक्षित रहकर ध्यान से सुनो; साधारण आवाज़ों में भी संगीत होता है।",
+        "tags": [
+          "natkhat toons",
+          "hindi cartoon",
+          "chiku gappu",
+          "kids story",
+          "long episode"
+        ],
+        "scenes": [
+          {
+            "n": 1,
+            "speaker": "narrator",
+            "line": "शाम को जंगल के ऊपर बादल आए और हल्की बारिश शुरू हुई।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 2,
+            "speaker": "chiku",
+            "line": "ये बूँदें पत्तों पर कैसी अलग-अलग आवाज़ कर रही हैं!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 3,
+            "speaker": "gappu",
+            "line": "चलो सुरक्षित छाँव में रुकें और ध्यान से सुनें।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 4,
+            "speaker": "narrator",
+            "line": "दोनों रास्ते से हटकर सूखी जगह खड़े हुए; पानी धीरे-धीरे बरसता रहा।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 5,
+            "speaker": "chiku",
+            "line": "यहाँ धीमी टिप-टिप है, वहाँ पत्तों पर तेज़ टप-टप।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 6,
+            "speaker": "gappu",
+            "line": "हर आवाज़ की अपनी चाल है; पहले एक ताल याद करते हैं।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 7,
+            "speaker": "narrator",
+            "line": "चीकू ने पैर से बहुत हल्की थाप दी, बिना फिसलन वाली जगह छोड़े।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "ding"
+          },
+          {
+            "n": 8,
+            "speaker": "chiku",
+            "line": "मैं टिप-टिप करूँगा, तुम टप-टप की बारी लेना!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "pop"
+          },
+          {
+            "n": 9,
+            "speaker": "gappu",
+            "line": "ठीक है, पर ताल के लिए रास्ते पर दौड़ना नहीं।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "ding"
+          },
+          {
+            "n": 10,
+            "speaker": "narrator",
+            "line": "दोनों ने बारी-बारी से छोटी धुन बनाई और बारिश सुनते रहे।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 11,
+            "speaker": "chiku",
+            "line": "अब एक तेज़ छींटा भी हमारी धुन में जुड़ गया!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "boing"
+          },
+          {
+            "n": 12,
+            "speaker": "gappu",
+            "line": "अगर पानी बढ़े या रास्ता फिसले, हम खेल रोक देंगे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "riverbank",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "बारिश कुछ देर तेज़ हुई, फिर धीमी होकर हल्की फुहार बन गई।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "riverbank",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "धुन भी धीरे हो रही है; मौसम ने आख़िरी सुर दिया।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "riverbank",
+            "sfx": "ding"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "चलो रुकें और देखें कि रास्ता चलने के लिए सुरक्षित है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "बूँदें थमीं तो दोनों ने सावधानी से सूखे रास्ते से घर की ओर कदम बढ़ाए।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "forest_path",
+            "sfx": "pop"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "आज बारिश ने बिना ढोल के हमारी छोटी टोली बना दी।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "success_ding"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "दोनों घर पहुँचे; उन्हें बारिश की टिप-टिप में बनी अपनी ताल याद रही।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "jungle_clearing",
+            "sfx": "success_ding"
+          }
+        ],
+        "director": "auto"
+      },
+      {
+        "id": "natkhat-chand-stage-e1",
+        "format": "long",
+        "engine": "stage",
+        "series": "night_sky",
+        "series_title": "नटखट दुनिया की नई कहानियाँ",
+        "episode": 5,
+        "slot": "pm",
+        "kicker": "नटखट टून्स",
+        "title": "चाँद के पीछे कौन?",
+        "topic": "notice that drifting clouds can hide and reveal the moon without making the night frightening",
+        "hook": "चाँदनी वाली छत पर चीकू सोचता है कि चाँद गायब हो गया, फिर दोनों बादलों को ध्यान से देखते हैं।",
+        "moral": "जल्द निष्कर्ष मत निकालो; थोड़ा ठहरो और आसमान को देखो।",
+        "tags": [
+          "natkhat toons",
+          "hindi cartoon",
+          "chiku gappu",
+          "kids story",
+          "long episode"
+        ],
+        "scenes": [
+          {
+            "n": 1,
+            "speaker": "narrator",
+            "line": "शांत रात में चीकू और गप्पू छत से गोल चाँद देख रहे थे।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 2,
+            "speaker": "chiku",
+            "line": "अरे, चाँद अभी यहीं था; वह अचानक कहाँ चला गया?",
+            "chiku_pose": "shocked_freeze",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 3,
+            "speaker": "gappu",
+            "line": "डरने की बात नहीं; शायद बादल उसके सामने आ गया है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 4,
+            "speaker": "narrator",
+            "line": "दोनों ने ऊपर देखा; एक बादल धीरे-धीरे आसमान में सरक रहा था।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 5,
+            "speaker": "chiku",
+            "line": "क्या बादल चाँद को अपने साथ लेकर जा रहा है?",
+            "chiku_pose": "idle",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "boing"
+          },
+          {
+            "n": 6,
+            "speaker": "gappu",
+            "line": "चाँद वहीं है; बादल बस हमारे देखने का रास्ता ढक रहा है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "ding"
+          },
+          {
+            "n": 7,
+            "speaker": "narrator",
+            "line": "बादल आगे बढ़ा, और चाँद का उजला किनारा फिर दिखाई दिया।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 8,
+            "speaker": "chiku",
+            "line": "तो चाँद छिपा था, गायब नहीं हुआ! चलो थोड़ा इंतज़ार करें।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 9,
+            "speaker": "gappu",
+            "line": "हाँ, आसमान को धीरे से देखते हैं; बादल भी अपनी राह चलेगा।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "ding"
+          },
+          {
+            "n": 10,
+            "speaker": "narrator",
+            "line": "एक पतला बादल चाँद के आगे से गुज़रा, और छत पर हल्की छाया बनी।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "whoosh"
+          },
+          {
+            "n": 11,
+            "speaker": "chiku",
+            "line": "अब चाँद धुँधला दिखता है, जैसे किसी ने नरम पर्दा लगाया हो।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "boing"
+          },
+          {
+            "n": 12,
+            "speaker": "gappu",
+            "line": "बिलकुल; चाँद की रोशनी बादल से छनकर आ रही है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 13,
+            "speaker": "narrator",
+            "line": "चीकू ने हाथ से छोटा बादल बनाया और खुद ही हँस पड़ा।",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "laughing_point",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "pop"
+          },
+          {
+            "n": 14,
+            "speaker": "chiku",
+            "line": "मेरा हाथ वाला बादल तो चाँद को ढक ही नहीं सकता!",
+            "chiku_pose": "excited_jump",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "boing"
+          },
+          {
+            "n": 15,
+            "speaker": "gappu",
+            "line": "सही कहा; असली बादल बहुत ऊपर है, और हवा उसे बहा रही है।",
+            "chiku_pose": "idle",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "ding"
+          },
+          {
+            "n": 16,
+            "speaker": "narrator",
+            "line": "बादल हट गया, और चाँद फिर से साफ़ चमकने लगा।",
+            "chiku_pose": "idle",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "success_ding"
+          },
+          {
+            "n": 17,
+            "speaker": "chiku",
+            "line": "अगली बार कुछ ओझल हो, तो पहले ध्यान से देखूँगा।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "observing",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "twinkle"
+          },
+          {
+            "n": 18,
+            "speaker": "narrator",
+            "line": "दोनों ने चाँदनी में रात को अलविदा कहा; आसमान शांत और सुंदर था।",
+            "chiku_pose": "embarrassed_smile",
+            "gappu_pose": "satisfied_nod",
+            "camera": "auto",
+            "bg": "village_night",
+            "sfx": "success_ding"
           }
         ],
         "director": "auto"
