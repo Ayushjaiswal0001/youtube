@@ -3,35 +3,56 @@
 How to run, check, recover and publish this factory without reading the source. Commands below are
 runbook examples; read their inline safety notes before use.
 
-## Current operational status — 2026-11-29 14:59 IST
+## Current operational status — 2026-11-29 20:34 IST
 
-This snapshot supersedes the older dated snapshots below. PR #34 merged to `main` as
-`0abdd7c6edfeea2a75c8d01ae5a9d1a711911207`; its camera-aware motion framing and evidence-card safe-area
-fixes passed post-merge CI run `46232908163` and security run `46232908158`. PR #35 merged as
-`b6ca2d77c56fe312df0b5dca2a1a9b86aaee300c`; its branch checks and post-merge main CI `46246980269` and
-security `46246980279` passed. GitHub workflow writes and identity checks for this closeout use
-`Ayushjaiswal0001` only.
+This snapshot supersedes the older dated snapshots below. Code `main` at verification is
+`2565830733eb7df55eb52877681523c780de3179`. PR #37 corrected the Academic sleep-study sources and merged
+as `5fffcfac479f5fd4f575b8cba8354f2c2255572f`. PR #38 fixed evidence-image edge cropping and merged as
+`2565830733eb7df55eb52877681523c780de3179`. PR #38's full factory CI and security checks passed; its
+post-merge main CI `46273847885` and security `46273847958` also passed. GitHub reads and writes for this
+closeout used `Ayushjaiswal0001` only.
 
-The Nov 28 production schedule produced one upload across six expected channel/format slots: Nexus Long
-video `aAWfxFcJlt8`, currently private with YouTube `publishAt=2026-11-29T14:30:00Z` (20:00 IST). Its
-YouTube `publishedAt` is `2026-11-28T20:41:41Z`; upload time and scheduled release time are different.
-Academic's two slots, Natkhat's two slots, and Nexus Short did not upload. Natkhat Short and Nexus Short
-failed visual gates; late release windows were skipped by policy. Do not treat a successful workflow
-conclusion as a successful six-slot production cycle.
+All three daily workflows remain enabled with their existing crons and release times. The Nov 28
+production cycle uploaded one of six outputs, Nexus Long `aAWfxFcJlt8`. Its upload artifact verified the
+stored `publishAt=2026-11-29T14:30:00Z`; a live YouTube read at 20:12 IST found it public with actual
+`publishedAt=2026-11-29T14:30:27Z`, 27 seconds after the scheduled time. This release came from the Nov 28
+production run; it does not prove that the Nov 29 Nexus cron ran. The other five Nov 28 slots have no
+verified upload IDs.
 
-The Academic Nov 29 scheduled event was absent at the 13:32 IST check, more than 90 minutes after its
-noon release window. No manual dispatch was used. Leave that event recorded as missed and inspect the
-next scheduled windows without substituting a manual run. Natkhat and Nexus Nov 29 triggers are still ahead.
+Academic's Nov 29 scheduled run `46268478142` used `main` at
+`5fffcfac479f5fd4f575b8cba8354f2c2255572f` but started at `2026-11-29T13:37:53Z` (19:07:53 IST), over
+nine hours after its 09:59 trigger. Both formats rendered and passed automated QC, but the release policy
+returned `release_window_missed`; credential export, identity verification and upload were skipped, and
+no video ID or schedule was created. Natkhat had no Nov 29 scheduled run by this 20:34 IST snapshot.
+Nexus had no Nov 29 scheduled run as of 20:34 IST; its 90-minute release grace ends at 21:30 IST. No
+manual production dispatch was used.
 
-Mainline production acceptance remains incomplete. One additional Nexus long-form plan is now in `main`
-as `long-nexus-kv-cache`; it has been rendered and reviewed locally. The 183.9-second
-1080p/30 fps H.264/AAC output passed factory QC with zero errors; its eight-artifact manifest verified,
-and the strict publishing gate passed 24/24. The 79-test focused content/renderer suite passed, and a fresh
-contact sheet confirms the diagram remains legible under the motion sweep. Content-availability tests also
-passed 17/17. This reserve has not been uploaded. The remaining content banks are still too limited for
-sustained daily coverage. Human review of the previews and
-listening to the audio remain owner actions. The emergency pause was tested only against isolated temporary
-state, not production, and YouTube Analytics access/performance optimization has not been verified.
+The latest available GitHub Status snapshot was updated at `2026-11-29T12:24:16Z` and reported Actions
+operational with no incident; that sample predates the late Academic run. GitHub documents that scheduled
+events can be delayed or dropped under high Actions load, and that actor suspension/deprovisioning can
+stop schedules even while enabled. The repository confirms active workflows, the expected default branch
+and cron files, and successful API access, but exposes no delivery record that proves the cause of the
+missing Natkhat/Nexus runs. Treat scheduler load as a possible explanation, not a verified root cause.
+See [GitHub workflow troubleshooting](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)
+and [scheduled workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows).
+
+A fresh read-only scan verified the configured channel identity for all three channels and inspected up
+to 50 recent uploads per channel. It found no future `publishAt` among those recent uploads. Academic
+`CPHaFFnSkuw` is public and already has an `uploaded` ledger entry; no ledger repair or re-upload was
+needed. Nexus `aAWfxFcJlt8` is public. Its earlier `publishAt` was recorded in the upload artifact;
+YouTube no longer returns that field after publication.
+
+Production acceptance remains incomplete. The original Academic preview still shows clipped diagram
+labels; PR #38 does not rewrite prior files. A separate post-PR #38 render is available at
+`%TEMP%/x100-post-pr38-academic-preview/build/academic-biohacker/academic-brain-wash/video.mp4` with
+contact sheet `%TEMP%/x100-preview-review-2026-11-29/academic-post-pr38-contact.png`. It is 38.233 s,
+1080×1920 H.264/AAC with 16 subtitle cues; technical QC passed 25/25 with zero warnings, the strict gate
+passed 25/25, A/V length delta was 0.013 s, and measured loudness was −14.5 LUFS / −2.27 dBTP. The
+four-second contact-sheet samples show the evidence labels intact. This artifact was not uploaded or
+scheduled. The requested Nexus and Natkhat previews also remain available and passed their technical
+checks, but actual listening and owner editorial approval remain outstanding. The content banks remain
+too limited for sustained daily coverage. The emergency pause was tested only against isolated temporary
+state, not production. YouTube Analytics access and performance optimization remain unverified.
 
 ---
 
