@@ -5,12 +5,17 @@ from types import SimpleNamespace
 from PIL import Image, ImageChops, ImageDraw
 
 from factory.media.illustrated_styles import (
+    CARD_BLEED,
+    CARD_SHADOW_X,
+    CARD_SHADOW_Y,
     CAPTION_TOP,
     HEIGHT,
     WIDTH,
+    _evidence_board_card_layout,
     _draw_evidence_board,
     _draw_pop_info,
 )
+from factory.media.safe_area import SAFE_AREA
 
 
 def _fixture() -> tuple[Image.Image, SimpleNamespace, list[SimpleNamespace]]:
@@ -44,6 +49,9 @@ def test_pop_info_changes_scene_composition_and_keeps_visual_out_of_caption_band
     assert len(set(boxes)) == 3
     assert all(0 <= box[0] < box[2] <= WIDTH and 0 <= box[1] < box[3] < CAPTION_TOP
                for box in boxes)
+    assert all(SAFE_AREA["left"] <= box[0] and box[2] <= SAFE_AREA["right"]
+               and SAFE_AREA["top"] <= box[1] and box[3] <= SAFE_AREA["bottom"]
+               for box in boxes)
     for previous, current in zip(rendered, rendered[1:]):
         assert ImageChops.difference(previous[0], current[0]).getbbox() is not None
 
@@ -56,3 +64,17 @@ def test_evidence_board_changes_card_framing_without_entering_caption_band() -> 
                for box in boxes)
     for previous, current in zip(rendered, rendered[1:]):
         assert ImageChops.difference(previous[0], current[0]).getbbox() is not None
+
+
+def test_evidence_board_card_and_shadow_stay_inside_safe_area_for_every_frame() -> None:
+    span = 6.0
+    for composition in range(3):
+        for frame_index in range(int(span * 30) + 1):
+            local = frame_index / 30.0
+            x, y, width, height, _, _, _ = _evidence_board_card_layout(
+                composition, local, span)
+            box = (x - CARD_BLEED, y - CARD_BLEED,
+                   x + width + CARD_SHADOW_X + CARD_BLEED,
+                   y + height + CARD_SHADOW_Y + CARD_BLEED)
+            assert SAFE_AREA["left"] <= box[0] < box[2] <= SAFE_AREA["right"]
+            assert SAFE_AREA["top"] <= box[1] < box[3] <= SAFE_AREA["bottom"]

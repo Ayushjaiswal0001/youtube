@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field, replace
-from typing import Iterable, Mapping, Optional, Sequence, Tuple
+from typing import Any, Iterable, Mapping, Optional, Sequence, Tuple
 
 # Fraction of the frame kept clear of the subject at the edge. It also keeps a character's
 # silhouette off the frame line, which reads as a mistake rather than a composition.
@@ -191,6 +191,47 @@ def screen_box(bounds: Tuple[float, float, float, float], zoom: float, pan_x: fl
     x0, y0 = project(bounds[0], bounds[1], zoom, pan_x, pan_y, viewport)
     x1, y1 = project(bounds[2], bounds[3], zoom, pan_x, pan_y, viewport)
     return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+
+
+def safe_motion_distance(motion: str, facing: float, subject: Subject, camera: Any, *,
+                         duration: float, fps: float, viewport: Tuple[int, int],
+                         max_distance: float = 320.0, margin: float = DEFAULT_MARGIN,
+                         clearance_px: float = 24.0) -> float:
+    """Limit outward root travel to the room left by every camera frame in the shot.
+
+    ``walk_in``, ``walk_out`` and ``run_in`` translate the rig away from its stage anchor at
+    one end of their movement. The shot planner fits the anchor, so the default 320 px travel
+    can put an otherwise well-framed character outside the picture. Measure the same projection
+    the renderer uses and cap the translation before the scene is encoded.
+    """
+
+    distance = max(0.0, float(max_distance))
+    if motion not in {"walk_in", "walk_out", "run_in"} or distance == 0.0:
+        return distance
+
+    direction = -1.0 if facing >= 0.0 else 1.0
+    bounds = subject.bounds(1.0)
+    width = viewport[0]
+    safe_left = width * margin + clearance_px
+    safe_right = width * (1.0 - margin) - clearance_px
+    frame_count = max(1, int(math.ceil(max(0.0, duration) * max(0.0, fps))))
+    positions = {subject.name: subject.x}
+
+    for frame_index in range(frame_count + 1):
+        at = min(max(0.0, duration), frame_index / fps) if fps > 0 else 0.0
+        frame = camera.state_at(at, positions=positions)
+        if frame.zoom <= 0.0:
+            continue
+        projected = screen_box(bounds, frame.zoom, frame.pan_x, frame.pan_y, viewport)
+        if direction < 0.0:
+            room = (projected[0] - safe_left) / frame.zoom
+        else:
+            room = (safe_right - projected[2]) / frame.zoom
+        distance = min(distance, max(0.0, room))
+        if distance == 0.0:
+            break
+
+    return distance
 
 
 def overlap_area(a: Tuple[float, float, float, float],

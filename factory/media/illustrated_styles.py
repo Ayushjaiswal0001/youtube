@@ -15,6 +15,7 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from ..config import FONTS_DIR
+from .safe_area import SAFE_AREA
 
 WIDTH, HEIGHT = 1080, 1920
 CAPTION_TOP = 1430
@@ -439,6 +440,38 @@ def _bezier(start: tuple[float, float], control: tuple[float, float], end: tuple
     return points
 
 
+CARD_BLEED = 3
+CARD_SHADOW_X = 14
+CARD_SHADOW_Y = 18
+
+
+def _evidence_board_card_layout(composition: int, local: float, span: float
+                                ) -> tuple[int, int, int, int, float, int, int]:
+    """Return a card layout whose border and drop shadow stay in the measured safe area."""
+
+    progress = _progress(local, span)
+    enter = max(.02, min(1.06, _ease_out(local / .42)))
+    scale = .92 + .08 * enter + .008 * math.sin(local * 1.8)
+    if composition == 1:
+        base_w, base_h, base_x, base_y, picture_h, title_offset = 940, 860, 70, 465, 510, 585
+    elif composition == 2:
+        base_w, base_h, base_x, base_y, picture_h, title_offset = 690, 900, 350, 425, 495, 565
+    else:
+        base_w, base_h, base_x, base_y, picture_h, title_offset = 790, 825, 145, 470, 490, 575
+
+    max_width = (SAFE_AREA["right"] - SAFE_AREA["left"] - CARD_SHADOW_X - 2 * CARD_BLEED)
+    max_height = (SAFE_AREA["bottom"] - SAFE_AREA["top"] - CARD_SHADOW_Y - 2 * CARD_BLEED)
+    scale = min(scale, max_width / base_w, max_height / base_h)
+    card_w, card_h = int(base_w * scale), int(base_h * scale)
+    card_x = int(base_x + (base_w - card_w) / 2 + 16 * math.sin(local * 1.25))
+    card_y = int(base_y + 18 * (1 - enter) - 14 * progress + 8 * math.sin(local * 1.6))
+    card_x = max(SAFE_AREA["left"] + CARD_BLEED,
+                 min(card_x, SAFE_AREA["right"] - CARD_BLEED - CARD_SHADOW_X - card_w))
+    card_y = max(SAFE_AREA["top"] + CARD_BLEED,
+                 min(card_y, SAFE_AREA["bottom"] - CARD_BLEED - CARD_SHADOW_Y - card_h))
+    return card_x, card_y, card_w, card_h, scale, picture_h, title_offset
+
+
 def _draw_evidence_board(frame: Image.Image, image: Image.Image | None, line: Any,
                          context_lines: list[Any], local: float, span: float,
                          index: int, total: int, brand: tuple[str, str, str]) -> dict[str, Any]:
@@ -461,17 +494,8 @@ def _draw_evidence_board(frame: Image.Image, image: Image.Image | None, line: An
                                     note_boxes[offset], 0, index * 11 + offset, note_colors[offset]))
     progress = _progress(local, span)
     enter = max(.02, min(1.06, _ease_out(local / .42)))
-    scale = .92 + .08 * enter
-    scale += .008 * math.sin(local * 1.8)
-    if composition == 1:
-        base_w, base_h, base_x, base_y, picture_h, title_offset = 940, 860, 70, 465, 510, 585
-    elif composition == 2:
-        base_w, base_h, base_x, base_y, picture_h, title_offset = 690, 900, 350, 425, 495, 565
-    else:
-        base_w, base_h, base_x, base_y, picture_h, title_offset = 790, 825, 145, 470, 490, 575
-    card_w, card_h = int(base_w * scale), int(base_h * scale)
-    card_x = int(base_x + (base_w - card_w) / 2 + 16 * math.sin(local * 1.25))
-    card_y = int(base_y + 18 * (1 - enter) - 14 * progress + 8 * math.sin(local * 1.6))
+    card_x, card_y, card_w, card_h, scale, picture_h, title_offset = (
+        _evidence_board_card_layout(composition, local, span))
     # Curved red string is drawn in stages and tied to the moving scene pin.
     target_pin = (card_x + card_w / 2, card_y + 6.0)
     for offset, pin in enumerate(note_pins):
@@ -553,7 +577,9 @@ def _draw_evidence_board(frame: Image.Image, image: Image.Image | None, line: An
     draw.line((74, route_y, route_end, route_y), fill="#C7352D", width=8)
     return {
         "headline": (float(card_x + 38), float(card_y + 566), float(card_x + card_w - 38), float(title_y)),
-        "visual": (float(card_x), float(card_y), float(card_x + card_w), float(card_y + card_h)),
+        "visual": (float(card_x - CARD_BLEED), float(card_y - CARD_BLEED),
+                   float(card_x + card_w + CARD_SHADOW_X + CARD_BLEED),
+                   float(card_y + card_h + CARD_SHADOW_Y + CARD_BLEED)),
     }
 
 

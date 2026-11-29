@@ -4,6 +4,7 @@ skeletal rigged characters (Chiku & Gappu), animated lipsync, cartoon effects,
 and mixes dialogue audio, sound effects, and background music with FFmpeg.
 """
 
+import copy
 import json
 import math
 import os
@@ -55,6 +56,7 @@ from studio.animation.framing import (
     opaque_rect,
     overlap_area,
     plan_shot,
+    safe_motion_distance,
     screen_box,
     fits,
     subject_from_schema,
@@ -421,14 +423,27 @@ class SceneRenderer:
         prop_lifted_frames = 0
         framing_gesture_frames = 0
 
-        # Locomotion layer (T33). Scenes without a motion keep the pose exactly as it was,
-        # so every existing episode renders unchanged.
+        # Locomotion layer (T33). Bound root-translation motions to the room left by the
+        # planned camera, including any inline cuts, so an entrance never starts off-screen.
+        motion_director = copy.deepcopy(director)
+        for cut in inline_cuts:
+            motion_director.cut_to(cut["camera"], cut["at"])
+        chiku_mode = motions_for(scene_data, "chiku")[0]
+        gappu_mode = motions_for(scene_data, "gappu")[0]
+        chiku_distance = safe_motion_distance(
+            chiku_mode, chiku.facing, subjects["chiku"], motion_director,
+            duration=total_duration, fps=self.fps, viewport=(self.width, self.height))
+        gappu_distance = safe_motion_distance(
+            gappu_mode, gappu.facing, subjects["gappu"], motion_director,
+            duration=total_duration, fps=self.fps, viewport=(self.width, self.height))
         chiku_motion = MotionController(
-            motions_for(scene_data, "chiku")[0], duration=total_duration,
-            seed=_seed_for(story_id, scene_num, "chiku", "motion"), facing=chiku.facing)
+            chiku_mode, duration=total_duration,
+            seed=_seed_for(story_id, scene_num, "chiku", "motion"), facing=chiku.facing,
+            distance=chiku_distance)
         gappu_motion = MotionController(
-            motions_for(scene_data, "gappu")[0], duration=total_duration,
-            seed=_seed_for(story_id, scene_num, "gappu", "motion"), facing=gappu.facing)
+            gappu_mode, duration=total_duration,
+            seed=_seed_for(story_id, scene_num, "gappu", "motion"), facing=gappu.facing,
+            distance=gappu_distance)
 
         # Performance layer (T34): reaction beats derived from the spoken line, so the
         # listener nods and recoils instead of standing in an authored pose for the whole
