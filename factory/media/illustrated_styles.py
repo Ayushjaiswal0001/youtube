@@ -125,16 +125,23 @@ def _fit_pan(image: Image.Image | None, size: tuple[int, int], progress: float) 
         d = ImageDraw.Draw(blank)
         d.ellipse((width * .38, height * .2, width * .62, height * .7), fill="#E9D9B9")
         return blank
-    # Keep the camera travelling through the full beat: a subtle 5% push read as a fixed slide
-    # at phone size, so these illustrated treatments use a more visible documentary push-in.
-    zoom = 1.035 + .095 * progress
-    scaled = ImageOps.fit(image.convert("RGB"),
-                          (int(width * zoom), int(height * zoom)),
-                          method=Image.Resampling.LANCZOS,
-                          centering=(.43 + .14 * progress, .48))
-    left = (scaled.width - width) // 2
-    top = (scaled.height - height) // 2
-    return scaled.crop((left, top, left + width, top + height))
+    source = image.convert("RGB")
+    # Evidence cards can contain labels right at their edges. A crop or push-in can remove those
+    # labels, so fit the complete source and use only the available matte for a restrained pan.
+    scaled = ImageOps.contain(source, size, method=Image.Resampling.LANCZOS)
+    corners = [source.getpixel(point) for point in (
+        (0, 0), (source.width - 1, 0), (0, source.height - 1),
+        (source.width - 1, source.height - 1),
+    )]
+    matte = tuple(sorted(color[channel] for color in corners)[len(corners) // 2]
+                  for channel in range(3))
+    canvas = Image.new("RGB", size, matte)
+    x_space, y_space = width - scaled.width, height - scaled.height
+    pan = min(1.0, max(0.0, float(progress)))
+    left = round(x_space * (.25 + .5 * pan))
+    top = round(y_space * (.25 + .5 * pan))
+    canvas.paste(scaled, (left, top))
+    return canvas
 
 
 def _paste_rounded(frame: Image.Image, image: Image.Image, box: tuple[int, int, int, int],
