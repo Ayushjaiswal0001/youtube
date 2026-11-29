@@ -17,6 +17,7 @@ from ..config import FONTS_DIR, FPS, ChannelSpec
 from ..content.models import Narration, Script, ScriptLine, WordTiming
 from ..util import ffprobe_streams, iso_now, run
 from .music import make_bed, mix_narration
+from .safe_area import SAFE_AREA
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -1031,7 +1032,6 @@ def apply_camera_drift(frame: "Image.Image", t: float) -> None:
 # Composition evidence. The publishing gate requires `framing.json` for every channel and refused an
 # English video with "framing.json missing: composition unverified". Writing a report with zeroes would be
 # worse than writing nothing, so these boxes are measured from the frames that were actually encoded.
-SAFE_AREA = {"left": 56, "right": WIDTH - 56, "top": 150, "bottom": HEIGHT - 150}
 # The camera pushes in by up to DRIFT_MAX, which moves everything further from the centre by that factor. Text
 # laid out to the safe width and then pushed in lands outside it: a full-width caption measured 29 frames of
 # overflow for exactly this reason. So the layout target is the safe area *divided by the maximum push-in*, and

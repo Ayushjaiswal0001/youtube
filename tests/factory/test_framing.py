@@ -27,10 +27,12 @@ from studio.animation.framing import (
     overflow,
     plan_shot,
     project,
+    safe_motion_distance,
     subject_from_schema,
 )
 from studio.characters.chiku import ChikuRig
 from studio.characters.gappu import GappuRig
+from studio.characters.locomotion import MotionController
 
 VERTICAL = (1080, 1920)
 LANDSCAPE = (1920, 1080)
@@ -211,6 +213,59 @@ class ShotPlanTests(unittest.TestCase):
         shot = plan_shot("close_up_chiku", subjects(), VERTICAL, speaker="chiku",
                          must_show=["chiku", "gappu"])
         self.assertEqual(set(shot.subjects), {"chiku", "gappu"})
+
+
+class MotionFramingTests(unittest.TestCase):
+    def _report(self, camera_style, duration, motions, cuts=(), *, capped):
+        cast = subjects()
+        shot = plan_shot(camera_style, cast, VERTICAL)
+        director = CameraDirector(camera_style, duration, VERTICAL, shot=shot)
+        for at, style in cuts:
+            director.cut_to(style, at)
+
+        facing = {"chiku": 1.0, "gappu": -1.0}
+        controllers = {}
+        distances = {}
+        for name, subject in cast.items():
+            mode = motions.get(name, "idle")
+            distances[name] = (safe_motion_distance(
+                mode, facing[name], subject, director, duration=duration, fps=30,
+                viewport=VERTICAL) if capped else 320.0)
+            controllers[name] = MotionController(
+                mode, duration=duration, seed=0, distance=distances[name], facing=facing[name])
+
+        report = FramingReport(VERTICAL, required=shot.subjects)
+        frame_count = int(duration * 30)
+        for frame_index in range(frame_count + 1):
+            at = min(duration, frame_index / 30.0)
+            live = {
+                name: subject.moved(subject.x + controllers[name].state_at(at).hip_x)
+                for name, subject in cast.items()
+            }
+            frame = director.state_at(at, positions={name: subject.x for name, subject in live.items()})
+            report.add(at, frame.zoom, frame.pan_x, frame.pan_y, live,
+                       reach={name: 1.0 for name in shot.subjects})
+        return distances, report.summary()
+
+    def test_walk_in_is_limited_for_the_opening_two_shot_and_its_inline_cut(self):
+        scene = {"gappu": "walk_in"}
+        cuts = ((1.903, "two_shot_hold"),)
+        _, uncapped = self._report("medium_pan", 5.3, scene, cuts, capped=False)
+        distances, capped = self._report("medium_pan", 5.3, scene, cuts, capped=True)
+        self.assertGreater(uncapped["cropped_required"], 0)
+        self.assertLess(distances["gappu"], 320.0)
+        self.assertEqual(capped["cropped_required"], 0)
+        self.assertEqual(capped["near_edge_required"], 0)
+
+    def test_both_walk_in_motions_stay_inside_a_wide_finish(self):
+        scene = {"chiku": "walk_in", "gappu": "walk_in"}
+        _, uncapped = self._report("wide_finish", 5.972, scene, capped=False)
+        distances, capped = self._report("wide_finish", 5.972, scene, capped=True)
+        self.assertGreater(uncapped["cropped_required"], 0)
+        self.assertLess(distances["chiku"], 320.0)
+        self.assertLess(distances["gappu"], 320.0)
+        self.assertEqual(capped["cropped_required"], 0)
+        self.assertEqual(capped["near_edge_required"], 0)
 
 
 class ReportTests(unittest.TestCase):
