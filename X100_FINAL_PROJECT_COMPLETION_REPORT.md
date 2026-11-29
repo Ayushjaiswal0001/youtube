@@ -39,6 +39,8 @@ The latest Natkhat run is scheduled run `46175238901`, created at `2026-11-28T18
 
 On current main `d11233942573cf2d652f781377e7d87f336c9b0a`, an isolated upload-disabled rerender of `natkhat-haveli-e4` passed 24/24 technical QC at 1080×1920, 30 fps and 31.667 seconds, with zero required-subject crop frames. The visually inspected contact sheet shows the key action and readable Devanagari captions; Gappu's close-up exclusion is deliberate and only reported as a warning. This local render is not an upload or schedule record.
 
+An isolated upload-disabled Long rerender of `natkhat-haveli-stage-e1` passed 27/27 technical checks at 1920×1080, 30 fps, H.264/AAC and 98.22 seconds. The QC found 18 directed shots with zero violations, zero required-subject crops, no subtitle collisions, synchronized audio/video, and compliant audio levels. The contact sheet was visually inspected for scene continuity and caption placement. This preview does not establish natural pronunciation or a production upload/schedule.
+
 The Natkhat content bank now has six Short plans and six 16:9 Long plans. Each Long plan has 18 scenes and 192–213 Hindi words; all six scripts/stories build, use recognized character poses, and produce shot plans with zero continuity warnings. The next isolated availability results are Short `natkhat-haveli-e4` and Long `natkhat-haveli-stage-e1`. Full release acceptance remains pending a genuine scheduled cycle with YouTube IDs, correct channel/read-back schedules, ledger verification, and a second consecutive successful cycle.
 
 A read-only YouTube scan verified the configured identity for each channel and inspected up to 50 recent
@@ -247,7 +249,7 @@ No workflow was dispatched during this verification. No video was uploaded or sc
 - The two preserved originals remain stale and must not be released. Corrected derivatives and PR #32 local previews exist and passed automated/sample visual QC. The new audio was checked with technical QC and Whisper base transcription, but human listening and owner release review remain pending; Whisper rendered the name “Epoch AI” as “EPIC AI.”
 - Visual review used five sampled frames for Academic/Nexus and a one-second Natkhat timeline sheet; it is not a complete per-frame review or studio-animation assessment.
 - No formal Natkhat child-safety certification was performed.
-- Content banks cannot sustain a daily two-format schedule.
+- The earlier multi-channel assessment found insufficient reserve. Natkhat's separate bank now has six plans per format (see the fresh Natkhat section); authored reserve alone does not verify a successful release.
 - All three YouTube identities were re-verified read-only and up to 50 recent uploads per channel were inspected. No future `publishAt` was returned for those records. Nexus Long `aAWfxFcJlt8` has an artifact-verified prior schedule and is now public at its actual release time. The Nov 29 Academic event ran late and skipped uploads; final workflow-history queries at 21:40 IST found no Nov 29 Natkhat or Nexus scheduled run after the applicable release windows. Scheduler event-delivery cause remains unverified; see the current snapshot above.
 - Free-tier usage and external service availability do not guarantee a permanent ₹0/month operation.
 
