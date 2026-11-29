@@ -49,6 +49,26 @@ class TestLongformBank:
             assert plan["id"]
             assert plan.get("format") == "long"
 
+    def test_natkhat_has_a_week_of_distinct_longform_reserve(self) -> None:
+        plans = load_longform_plans(load_channel_specs()["natkhat-toons"])
+        assert len(plans) >= 6
+        ids = [str(plan["id"]).casefold() for plan in plans]
+        topics = [str(plan.get("topic") or plan["title"]).strip().casefold() for plan in plans]
+        assert len(ids) == len(set(ids))
+        assert len(topics) == len(set(topics))
+        short_bank = json.loads(Path("content/series/natkhat-toons.json").read_text(encoding="utf-8"))
+        short_topics = {
+            str(episode.get("topic") or episode["title"]).strip().casefold()
+            for series in short_bank["series"]
+            for episode in series["episodes"]
+        }
+        assert not short_topics.intersection(topics[1:])
+        for plan in plans:
+            scenes = plan.get("scenes") or []
+            assert len(scenes) >= 12
+            assert all(str(scene.get("line") or "").strip() for scene in scenes)
+            assert sum(len(str(scene["line"]).split()) for scene in scenes) >= 100
+
     def test_a_missing_bank_is_an_error_not_an_empty_list(self, tmp_path, monkeypatch) -> None:
         import factory.content.plans as plans_module
 

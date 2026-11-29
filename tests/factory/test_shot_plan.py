@@ -256,9 +256,25 @@ class RealEpisodeTests(unittest.TestCase):
 
         spec = replace(load_channel_specs()["natkhat-toons"], format="long")
         plan = next(p for p in load_plans_for(spec) if p.get("id") == "natkhat-haveli-stage-e1")
-        shooting = plan_conversation(plan_scenes(plan), anchors=ANCHORS)
+        scenes = plan_scenes(plan)
+        shooting = plan_conversation(scenes, anchors=ANCHORS)
         self.assertEqual(validate_plan(shooting), [])
-        self.assertEqual(len(shooting.decisions), 12)
+        self.assertEqual(len(shooting.decisions), len(scenes))
+
+    def test_every_authored_natkhat_longform_story_directs_cleanly(self):
+        from dataclasses import replace
+
+        from factory.config import load_channel_specs
+        from factory.content.script import load_plans_for
+        from factory.media.landscape_stage import plan_scenes
+
+        spec = replace(load_channel_specs()["natkhat-toons"], format="long")
+        for plan in load_plans_for(spec):
+            with self.subTest(plan_id=plan.get("id")):
+                scenes = plan_scenes(plan)
+                shooting = plan_conversation(scenes, anchors=ANCHORS)
+                self.assertEqual(validate_plan(shooting), [])
+                self.assertEqual(len(shooting.decisions), len(scenes))
 
     def test_every_directed_frame_names_a_real_participant(self):
         from dataclasses import replace

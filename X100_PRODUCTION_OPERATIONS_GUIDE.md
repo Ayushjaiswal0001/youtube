@@ -1,19 +1,30 @@
 # X100 production operations guide
 
-Reviewed 2026-11-26. Repository: Ayushjaiswal0001/youtube at D:\X100-youtube. Main is b16c4b5fd0d8cd6731d11dde40fc3a7d49b52d8f. The JobLock/content candidate is in PR #23 on `codex/fix-joblock-ownership`, including follow-up commit 528ec22; it is not merged. This guide does not authorize workflow activation.
+Reviewed 2026-11-29 for the Natkhat Toons closeout. Repository: Ayushjaiswal0001/youtube at D:\X100-youtube. Fresh main before this closeout was `d11233942573cf2d652f781377e7d87f336c9b0a`. This update is Natkhat-only; Academic Biohacker and Nexus Node remain outside this assignment. The owner authorized normal scheduled Natkhat publishing through the existing gates; no manual dispatch or immediate public upload is authorized.
 
 ## Current workflow state
 
 Read-only GitHub checks found:
 
 - academic-biohacker daily: disabled_manually
-- natkhat-toons daily: disabled_manually
+- natkhat-toons daily: active, workflow ID 425309829; `29 10 * * *` UTC
 - nexus-node daily: disabled_manually
 - production (manual): active, idle
 - produce, CI, security: active
 - Actions runs in progress: none
 
-A disabled schedule has no actual next run. If enabled, the next nominal daily occurrence is 2026-11-27. The local pause file reads paused=false, scope=none. GitHub Actions variables access returned 403, so runner-level/global account pause remains owner-dependent.
+The disabled-schedule dates and pause-access note in this older multi-channel snapshot are historical. The Natkhat workflow, run history, and production state are refreshed in the Natkhat-only section below.
+
+The Natkhat row above supersedes its 2026-11-26 snapshot. Other channel status lines are retained as historical context and were not re-audited for this Natkhat-only task.
+
+### Natkhat incident and readiness snapshot — 2026-11-29
+
+- The latest Natkhat run is scheduled run `46175238901`, created 2026-11-28 at 18:19 UTC (`23:49 IST`) on SHA `6c9be1f95166df87220cac879aa68b9fa9fe8f12`; conclusion: failure. The Short failed its publishing gate because required characters were cropped (23/24 checks passed). The Long render and gate passed (25/25), but the delayed start missed the release window, so no upload was attempted.
+- There is no Nov 29 Natkhat run record as of this snapshot. The next nominal trigger is Nov 30 at 15:59 IST; intended YouTube release remains 18:00 IST. Do not substitute a manual dispatch.
+- Current main contains the camera-aware motion fix from PR #34. A no-upload render of Short `natkhat-haveli-e4` from current code passed 24/24 technical checks at 1080×1920, 30 fps, 31.67 seconds, with zero required-subject crop frames. Gappu is deliberately excluded during Chiku's close-up; the QC report records that as a warning, not a required-subject failure.
+- A no-upload Long render of `natkhat-haveli-stage-e1` passed 27/27 technical checks at 1920×1080, 30 fps, H.264/AAC and 98.22 seconds. It had 18 directed shots with zero violations, no required-subject crops or subtitle collisions, and passing audio/video sync and level checks. The contact sheet was visually inspected; pronunciation has not had human review. This local preview is not upload or schedule evidence.
+- The Natkhat-only bank now contains six Short plans and six distinct 16:9 plans. The six Long plans each have 18 scenes, valid character poses, and conversation shot plans with zero continuity warnings. The selected Short and Long plan IDs in isolated availability checks are `natkhat-haveli-e4` and `natkhat-haveli-stage-e1`.
+- No new YouTube video ID, stored `publishAt`, or upload-ledger record is claimed from the failed Nov 28 run. Automated scheduled acceptance remains pending.
 
 ## Read-only preflight
 
@@ -36,7 +47,7 @@ Cron is UTC. The scheduled workflow starts each channel two hours before its con
 | --- | --- | --- | --- | --- |
 | nexus-node daily | 30 12 * * * | 18:00 | 20:00 | Short and horizontal |
 | academic-biohacker daily | 30 4 * * * | 10:00 | 12:00 | Short and horizontal |
-| natkhat-toons daily | 30 10 * * * | 16:00 | 18:00 | Short and horizontal |
+| natkhat-toons daily | 29 10 * * * | 15:59 | 18:00 | Short and horizontal |
 
 These are configured times, not proof that a run occurred or YouTube stored publishAt. The channel JSON policies use scheduled mode, scheduled_upload=true, late policy shift, 90-minute grace, 15-minute minimum lead, and allow_public_upload=false. Natkhat is forced madeForKids=true.
 
@@ -88,4 +99,4 @@ During an incident, disable the relevant scheduled workflow and apply the global
 
 ## Current content capacity
 
-The current authored bank contains 2 unused Academic Shorts, 4 Nexus Shorts, and 6 Natkhat Shorts across Haveli and Jungle, plus one horizontal plan per channel. All six format combinations report a locally available plan in an isolated query. A daily run consumes one Short and one horizontal plan per channel. Seven days of unique daily pairs require, at minimum, Academic +5 Shorts and +6 horizontal plans, Nexus +3 and +6, Natkhat +1 and +6. The current Natkhat horizontal is 64.5 seconds and needs a substantial authored story. This is not content generation authorization.
+Natkhat's authored bank now contains six unused Shorts across Haveli and Jungle and six unique horizontal stories. Each Natkhat Long plan has 18 scenes and 192–213 Hindi words, and all six produce a zero-warning directed shot plan. The cache-backed next Short remains e4; the Long selector starts with `natkhat-haveli-stage-e1`. Availability and authoring tests use isolated temporary state and do not prove YouTube publication.
