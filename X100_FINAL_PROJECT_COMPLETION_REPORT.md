@@ -6,7 +6,7 @@ Code main SHA at the current verification snapshot: 2565830733eb7df55eb528776815
 Focused source/content commits: 7d6ffe07c59300d52fa6d1d07d221c67d32b6c97 and 528ec22943c896a2626b4877ddaaa1f035480534 on codex/fix-joblock-ownership
 This report preserves earlier audit history and adds the current operational state below. GitHub reads and writes for this closeout used `Ayushjaiswal0001` only.
 
-## Current operational status — 2026-11-29 20:34 IST
+## Current operational status — 2026-11-29 21:40 IST
 
 PR #36 refreshed the existing handover. PR #37 corrected the Academic sleep-study references and merged as `5fffcfac479f5fd4f575b8cba8354f2c2255572f`. PR #38 fixed edge cropping in animated evidence cards and merged as `2565830733eb7df55eb52877681523c780de3179`. PR #38's full factory CI and security checks passed; post-merge main CI `46273847885` and security `46273847958` passed.
 
@@ -19,9 +19,8 @@ and Long, “The Study Habits That Actually Survive Testing” (218.93 s, 1920×
 Each passed technical QC 25/25; strict gate results were 25/25 for the Short and 24/24 for the Long.
 Both publishing policies returned `release_window_missed`. Credential export, channel verification and
 upload were skipped by the fail-closed gate (`UPLOAD_PERFORMED=false`); no YouTube ID or schedule was
-created. Natkhat had no Nov 29 scheduled
-run by this 20:34 IST snapshot. Nexus also had no Nov 29 scheduled run as of 20:34; its 90-minute release
-grace ends at 21:30 IST. No production workflow was manually dispatched.
+created. The final workflow-history check at 21:40 IST, after the 21:30 release-grace cutoff, found no
+Nov 29 scheduled run for Natkhat or Nexus. No production workflow was manually dispatched.
 
 No repository-visible event-delivery record identifies why Natkhat and Nexus have no Nov 29 run records.
 The latest available GitHub Status snapshot was updated at `2026-11-29T12:24:16Z`, before the late
@@ -59,9 +58,10 @@ created at `C:\Users\DELL\AppData\Local\Temp\x100-post-pr38-academic-preview\bui
 It is 38.233 s, 1080×1920 H.264/AAC with 16 caption cues; technical QC and strict gate each passed 25/25,
 AV length delta is 0.013 s, and loudness measured −14.5 LUFS / −2.27 dBTP. Four-second contact-sheet
 samples show the diagram labels intact. It was rendered locally only and not uploaded or scheduled.
-No subjective listening or owner editorial approval is recorded for the new audio. The emergency pause
-was tested only against isolated temporary state, not production. YouTube Analytics access and
-performance-based optimization remain unverified.
+Whisper base transcribed the narration in order; that automated transcript does not certify vocal
+naturalness. No subjective listening or owner editorial approval is recorded for the new audio. The
+emergency pause was tested only against isolated temporary state, not production. YouTube Analytics
+access and performance-based optimization remain unverified.
 
 **Acceptance: PARTIALLY OPERATIONAL — SPECIFIC CHANNELS OR FORMATS BLOCKED.** The Nov 29 cron cycle did
 not produce six uploaded outputs, no second consecutive complete cycle has been observed, and owner
@@ -72,7 +72,7 @@ sections below are historical snapshots.
 
 PRs #23, #31, #32, and #34 through #38 are merged. PR #37 corrected two Academic research references; PR #38 preserves evidence-card image edges. Code `main` at this verification snapshot is `2565830733eb7df55eb52877681523c780de3179`; PR #38's full CI/security checks and post-merge main CI/security passed. All three daily workflows are enabled, but the Nov 29 scheduled cycle did not complete.
 
-The Nov 28 production cycle uploaded one of six outputs, Nexus Long `aAWfxFcJlt8`, which was verified public at its intended Nov 29 release time. The Nov 29 Academic event ran more than nine hours late, rendered both formats, and correctly skipped upload after `release_window_missed`. Natkhat had no Nov 29 event by this snapshot; Nexus had no event yet and remained inside its 90-minute grace. No manual dispatch was used. No complete six-output cycle or second consecutive successful cycle is verified.
+The Nov 28 production cycle uploaded one of six outputs, Nexus Long `aAWfxFcJlt8`, which was verified public at its intended Nov 29 release time. The Nov 29 Academic event ran more than nine hours late, rendered both formats, and correctly skipped upload after `release_window_missed`. The final 21:40 IST workflow-history check found no Nov 29 scheduled run for Natkhat or Nexus, including after Nexus's 90-minute grace. No manual dispatch was used. No complete six-output cycle or second consecutive successful cycle is verified.
 
 ## B. Repository and main SHA
 
@@ -238,7 +238,7 @@ No workflow was dispatched during this verification. No video was uploaded or sc
 - Visual review used five sampled frames for Academic/Nexus and a one-second Natkhat timeline sheet; it is not a complete per-frame review or studio-animation assessment.
 - No formal Natkhat child-safety certification was performed.
 - Content banks cannot sustain a daily two-format schedule.
-- All three YouTube identities were re-verified read-only and up to 50 recent uploads per channel were inspected. No future `publishAt` was returned for those records. Nexus Long `aAWfxFcJlt8` has an artifact-verified prior schedule and is now public at its actual release time. The Nov 29 Academic event ran late and skipped uploads; no Nov 29 Natkhat or Nexus run had appeared by the 20:34 IST snapshot. Scheduler event-delivery cause remains unverified; see the current snapshot above.
+- All three YouTube identities were re-verified read-only and up to 50 recent uploads per channel were inspected. No future `publishAt` was returned for those records. Nexus Long `aAWfxFcJlt8` has an artifact-verified prior schedule and is now public at its actual release time. The Nov 29 Academic event ran late and skipped uploads; final workflow-history queries at 21:40 IST found no Nov 29 Natkhat or Nexus scheduled run after the applicable release windows. Scheduler event-delivery cause remains unverified; see the current snapshot above.
 - Free-tier usage and external service availability do not guarantee a permanent ₹0/month operation.
 
 See X100_KNOWN_LIMITATIONS.md for the full list.
@@ -266,13 +266,11 @@ The 2026-11-27 handover commit `e38ff36b4f98ab51695de2af46290f89b95c4a89` update
 
 ## R. Exact remaining owner actions
 
-1. Finish the bounded Nov 29 Nexus event observation with one check at or after 21:30 IST. If no scheduled run exists then, record the event as missed and do not dispatch a replacement.
-2. Record Nov 29 accurately: Academic run `46268478142` is a real but late `schedule` event on `main` that skipped both uploads; Natkhat has no run after its 90-minute release grace; Nexus remains under observation until 21:30 IST. Do not replay these production windows manually.
-3. For the next scheduled release, verify the event type, default-branch SHA, both format jobs, content, QC, release gate, upload IDs, channel identity, actual visibility and YouTube-returned schedule metadata. Compare the result with the channel ledger before any retry.
-4. Require all six channel/format slots in one scheduled daily cycle, then a second consecutive full cycle, before claiming operational acceptance. Record content gaps rather than claiming a release when a slot has no usable output.
-5. Review the retained previews and listen to the audio; automated QC and transcription do not replace owner editorial acceptance. Keep analytics and audience-performance optimization marked unverified unless access and sufficient data become available.
-6. Exercise the production emergency stop only under a controlled owner-approved procedure; the isolated temporary-state test is not production evidence.
-7. Preserve existing production gates and channel settings. Continue GitHub work only as `Ayushjaiswal0001`; do not expose or copy credential values.
+1. For the next scheduled release, verify the event type, default-branch SHA, both format jobs, content, QC, release gate, upload IDs, channel identity, actual visibility and YouTube-returned schedule metadata. Compare the result with the channel ledger before any retry.
+2. Require all six channel/format slots in one scheduled daily cycle, then a second consecutive full cycle, before claiming operational acceptance. Record content gaps rather than claiming a release when a slot has no usable output.
+3. Review the retained previews and listen to the audio; automated QC and transcription do not replace owner editorial acceptance. Keep analytics and audience-performance optimization marked unverified unless access and sufficient data become available.
+4. Exercise the production emergency stop only under a controlled owner-approved procedure; the isolated temporary-state test is not production evidence.
+5. Preserve existing production gates and channel settings. Continue GitHub work only as `Ayushjaiswal0001`; do not expose or copy credential values.
 
 ## S. Emergency stop instructions
 
@@ -292,4 +290,4 @@ Use the matching workflow name for Academic or Natkhat. Cancel an active Actions
 
 **PARTIALLY OPERATIONAL — SPECIFIC CHANNELS OR FORMATS BLOCKED**
 
-PR #38 is merged as `2565830733eb7df55eb52877681523c780de3179`; full CI/security and post-merge main CI/security passed. The Nov 28 cycle uploaded one of six outputs; Nexus Long `aAWfxFcJlt8` is now verified public 27 seconds after its stored Nov 29 schedule. The Nov 29 Academic schedule event ran more than nine hours late and fail-closed both uploads. No Nov 29 Natkhat run had appeared after grace; Nexus observation remains open until 21:30 IST. No manual replacement dispatch was used. X100 is not production-accepted: it lacks a complete six-slot cycle, a second consecutive cycle, full content-bank coverage, owner listening/editorial approval, production emergency-stop evidence, and verified analytics.
+PR #38 is merged as `2565830733eb7df55eb52877681523c780de3179`; full CI/security and post-merge main CI/security passed. The Nov 28 cycle uploaded one of six outputs; Nexus Long `aAWfxFcJlt8` is now verified public 27 seconds after its stored Nov 29 schedule. The Nov 29 Academic schedule event ran more than nine hours late and fail-closed both uploads. Final workflow-history queries at 21:40 IST found no Nov 29 scheduled run for Natkhat or Nexus after their release windows. No manual replacement dispatch was used. X100 is not production-accepted: it lacks a complete six-slot cycle, a second consecutive cycle, full content-bank coverage, owner listening/editorial approval, production emergency-stop evidence, and verified analytics.

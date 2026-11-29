@@ -3,7 +3,7 @@
 How to run, check, recover and publish this factory without reading the source. Commands below are
 runbook examples; read their inline safety notes before use.
 
-## Current operational status — 2026-11-29 20:34 IST
+## Current operational status — 2026-11-29 21:40 IST
 
 This snapshot supersedes the older dated snapshots below. Code `main` at verification is
 `2565830733eb7df55eb52877681523c780de3179`. PR #37 corrected the Academic sleep-study sources and merged
@@ -23,9 +23,9 @@ Academic's Nov 29 scheduled run `46268478142` used `main` at
 `5fffcfac479f5fd4f575b8cba8354f2c2255572f` but started at `2026-11-29T13:37:53Z` (19:07:53 IST), over
 nine hours after its 09:59 trigger. Both formats rendered and passed automated QC, but the release policy
 returned `release_window_missed`; credential export, identity verification and upload were skipped, and
-no video ID or schedule was created. Natkhat had no Nov 29 scheduled run by this 20:34 IST snapshot.
-Nexus had no Nov 29 scheduled run as of 20:34 IST; its 90-minute release grace ends at 21:30 IST. No
-manual production dispatch was used.
+no video ID or schedule was created. The final workflow-history check at 21:40 IST, after the 21:30
+release-grace cutoff, found no Nov 29 scheduled run for Natkhat or Nexus. No manual production dispatch
+was used.
 
 The latest available GitHub Status snapshot was updated at `2026-11-29T12:24:16Z` and reported Actions
 operational with no incident; that sample predates the late Academic run. GitHub documents that scheduled
@@ -50,9 +50,11 @@ contact sheet `%TEMP%/x100-preview-review-2026-11-29/academic-post-pr38-contact.
 passed 25/25, A/V length delta was 0.013 s, and measured loudness was −14.5 LUFS / −2.27 dBTP. The
 four-second contact-sheet samples show the evidence labels intact. This artifact was not uploaded or
 scheduled. The requested Nexus and Natkhat previews also remain available and passed their technical
-checks, but actual listening and owner editorial approval remain outstanding. The content banks remain
-too limited for sustained daily coverage. The emergency pause was tested only against isolated temporary
-state, not production. YouTube Analytics access and performance optimization remain unverified.
+checks. Whisper base transcribed the new Academic narration in order, but that automated transcript does
+not certify vocal naturalness. Actual listening and owner editorial approval remain outstanding. The
+content banks remain too limited for sustained daily coverage. The emergency pause was tested only
+against isolated temporary state, not production. YouTube Analytics access and performance optimization
+remain unverified.
 
 ---
 
