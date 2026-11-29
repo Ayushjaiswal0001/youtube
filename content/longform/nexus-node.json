@@ -90,6 +90,86 @@
           "https://emp.lbl.gov/queues"
         ],
         "claims_note": "Qualitative claims only: no statistic is asserted in the narration that is not attributable to the source ledger above. Figures change quarterly and are deliberately left out rather than approximated."
+      },
+      {
+        "id": "long-nexus-kv-cache",
+        "format": "long",
+        "engine": "cards",
+        "slot": "pm",
+        "title": "The Memory Bill Behind Long AI Chats",
+        "topic": "key-value cache memory in large language model serving",
+        "angle": "why each longer conversation adds inference memory, and how paged cache management helps a server use GPU memory",
+        "hook": "A chatbot can run short of GPU memory without loading a bigger model. The hidden growth can be the conversation itself: the key and value vectors a serving system keeps so it does not have to recompute every earlier token.",
+        "hook_headline": "The memory behind the chat",
+        "hook_visual": "flow",
+        "beats": [
+          {
+            "text": "Think of that cache as a rolling workbench, not a transcript. The service keeps mathematical state from earlier tokens so the next prediction can use it. That is a speed-memory trade: retain the state, or spend compute rebuilding it.",
+            "headline": "A rolling workbench",
+            "visual": "flow"
+          },
+          {
+            "text": "Separate the model from the request. The model weights are the fixed parameters shared by the service. The key-value cache is temporary state for a prompt and its generated reply. It stores numerical representations used by attention, not a second copy of the conversation as plain text.",
+            "headline": "Weights versus working memory",
+            "visual": "chip"
+          },
+          {
+            "text": "When a transformer processes a token, its layers produce key and value vectors. Later tokens can attend to those earlier vectors. Keeping them avoids repeating work, but every extra token adds cache entries across the model's layers and attention heads.",
+            "headline": "Every token leaves state",
+            "visual": "nodes"
+          },
+          {
+            "text": "That makes context a capacity decision. A longer prompt starts with more cached history, and a longer answer adds more as it is generated. Serving many requests at once multiplies the demand. Eventually the server must limit active requests, move state, or make room before it can keep batching efficiently.",
+            "headline": "Context competes for memory",
+            "visual": "bars"
+          },
+          {
+            "text": "The allocator matters too. If a system reserves one large, contiguous region for the maximum possible reply, a short conversation can leave much of that reservation empty. The PagedAttention paper measured this waste in the systems it studied; its percentages describe those experiments, not every GPU server.",
+            "headline": "Empty space has a cost",
+            "visual": "grid"
+          },
+          {
+            "text": "PagedAttention takes a different route. It splits the cache into fixed-size blocks, then maps the request's logical sequence of blocks to physical GPU memory. New blocks are assigned as tokens arrive. The blocks for one conversation do not need to sit next to each other in memory.",
+            "headline": "Pages for a conversation",
+            "visual": "network"
+          },
+          {
+            "text": "The mapping lets a server grow a cache as needed instead of reserving the maximum up front. It can also share blocks for a common prompt across related outputs, then separate them when the outputs diverge. That is memory management, not a change to what the model knows.",
+            "headline": "Allocate only what is used",
+            "visual": "flow"
+          },
+          {
+            "text": "There is a design tradeoff. Smaller blocks can reduce unused space, while larger blocks can make memory access more efficient but leave more room inside the final block. The PagedAttention authors report that block size affects both utilization and throughput, so no single setting wins for every workload.",
+            "headline": "The block-size tradeoff",
+            "visual": "scale"
+          },
+          {
+            "text": "In their 2023 evaluation, the vLLM system built on PagedAttention delivered two to four times the throughput at similar latency against the systems they compared. That is a result from those models, workloads, and baselines—not a promise that every chat service will become four times faster.",
+            "headline": "A benchmark, with boundaries",
+            "visual": "chart"
+          },
+          {
+            "text": "So a long context is not free, even when the model weights stay the same. Each request carries temporary state, and the serving system decides how carefully that state fits into memory. When you hear about longer context windows, ask what memory each active conversation needs and how the server manages it.",
+            "headline": "The hidden cost of context",
+            "visual": "flow"
+          }
+        ],
+        "chapters": [
+          { "line": 1, "title": "The memory behind the chat" },
+          { "line": 3, "title": "Why tokens accumulate" },
+          { "line": 5, "title": "Paging the cache" },
+          { "line": 8, "title": "A benchmark, with boundaries" }
+        ],
+        "payoff": "Long conversations add temporary key-value state across a model's layers. Paged allocation can reduce wasted GPU memory and help a server keep more work in flight, but the gains depend on the workload and configuration. Context has a memory bill; cache management decides how efficiently a service pays it.",
+        "payoff_headline": "Context has a memory bill",
+        "cta": "Follow for more on the systems behind AI.",
+        "cta_headline": "Follow",
+        "tags": ["ai", "inference", "gpu-memory", "kv-cache", "systems"],
+        "sources": [
+          "https://arxiv.org/abs/2309.06180",
+          "https://arxiv.org/abs/2307.09288"
+        ],
+        "claims_note": "Kwon et al.'s 2023 PagedAttention paper supports key/value vectors per token, dynamically growing cache memory, block mapping, the block-size tradeoff, and the reported 2–4x throughput result. Touvron et al.'s Llama 2 report describes KV-cache memory growth with context and batch size. The throughput claim is explicitly limited to the PagedAttention paper's evaluated models, workloads, systems, and similar-latency comparisons; do not generalize it to all deployments."
       }
     ]
   }

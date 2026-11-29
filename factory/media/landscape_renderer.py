@@ -413,6 +413,18 @@ def _chapter_card(img: Image.Image, spec: ChannelSpec, number: int, title: str, 
 # ------------------------------------------------------------------- frame drawing
 
 
+def _draw_motion_band(draw: ImageDraw.ImageDraw, profile: Profile, spec: ChannelSpec, t: float) -> None:
+    """Sweep a faint accent behind the diagram so it adds motion without hiding data."""
+
+    c = spec.colors
+    band = 190.0
+    span = (profile.width - profile.margin) - PANEL_X
+    travel = (t / SWEEP_PERIOD) % 1.0
+    left = PANEL_X - band + travel * (span + 2 * band)
+    draw.rectangle((left, PANEL_TOP - 40, left + band, PANEL_BOTTOM + 40),
+                   fill=_rgba(c["accent2"], 22))
+
+
 def _draw_motion_ring(draw: ImageDraw.ImageDraw, profile: Profile, spec: ChannelSpec, t: float) -> None:
     """Two counter-rotating dashed rings and orbiting dots, centred on the diagram plate.
 
@@ -438,16 +450,6 @@ def _draw_motion_ring(draw: ImageDraw.ImageDraw, profile: Profile, spec: Channel
         y = cy + math.sin(angle) * 271
         draw.ellipse((x - 6, y - 6, x + 6, y + 6),
                      fill=_rgba(c["accent"] if index % 2 == 0 else c["accent2"], 235))
-    # A soft accent band sweeps across the plate. The rings alone moved 4 529 pixels a second on a still card,
-    # which is motion, but not obviously enough motion: the band covers a full-height column, so a held card
-    # keeps changing by a wide area instead of a few dashes. Drawn into the motif layer, so the plate clip
-    # keeps it inside the panel and it never crosses the type column or the caption band.
-    band = 190.0
-    span = (profile.width - profile.margin) - PANEL_X
-    travel = (t / SWEEP_PERIOD) % 1.0
-    left = PANEL_X - band + travel * (span + 2 * band)
-    draw.rectangle((left, PANEL_TOP - 40, left + band, PANEL_BOTTOM + 40),
-                   fill=_rgba(c["accent2"], 22))
 
 
 def _draw_frame(
@@ -483,6 +485,8 @@ def _draw_frame(
     # Motifs are drawn on their own layer and clipped to the plate, otherwise dense
     # patterns (grid/chip) bleed past the panel edge into the frame.
     motif_layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    # Keep the motion sweep behind the diagram: data and labels remain legible as it passes.
+    _draw_motion_band(ImageDraw.Draw(motif_layer), profile, spec, t)
     _motif(ImageDraw.Draw(motif_layer), profile, spec, line.visual or "network", t, local)
     # Continuous content motion, inside the plate. Several motif kinds (shield, lock, scale) finish their intro
     # animation and then hold, and the caption only changes when a chunk changes, so a long line with a static

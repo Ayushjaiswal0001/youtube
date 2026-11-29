@@ -49,6 +49,16 @@ def record(root: Path, channel: str, **entry) -> None:
     path.write_text(json.dumps(items), encoding="utf-8")
 
 
+def record_all_long_plans_as_uploaded(root: Path, channel: str) -> None:
+    """Exhaust the authored bank as it exists, even when a new reserve is added."""
+
+    bank = Path("content/longform") / f"{channel}.json"
+    document = json.loads(bank.read_text(encoding="utf-8"))
+    for plan in document["channels"][channel]:
+        if plan.get("format") == "long":
+            record(root, channel, status="uploaded", plan_id=plan["id"])
+
+
 def run_cli(state_root: Path, *args: str) -> tuple[int, str]:
     """Run the real CLI against a private state root: `FACTORY_STATE_DIR` is read at import time."""
 
@@ -78,8 +88,8 @@ def test_an_empty_long_form_bank_is_exhaustion_not_a_fault(state):
     plan = generate_plan(spec, write=False, format="long")
     assert plan["plan_id"] == "long-nexus-power-grid"
 
-    # once it has been uploaded there is nothing left, and that is a content gap
-    record(state, "nexus-node", status="uploaded", plan_id="long-nexus-power-grid")
+    # Exhaust the entire authored bank: a new reserve is still available content.
+    record_all_long_plans_as_uploaded(state, "nexus-node")
     with pytest.raises(PlanGenerationError) as excinfo:
         generate_plan(spec, write=False, format="long")
     assert excinfo.value.kind == "exhausted"
@@ -128,7 +138,7 @@ def test_an_episode_the_factory_rendered_but_did_not_publish_still_blocks(state)
 
 
 def test_the_cli_reports_an_exhausted_bank_as_available_false_and_exits_zero(state):
-    record(state, "nexus-node", status="uploaded", plan_id="long-nexus-power-grid")
+    record_all_long_plans_as_uploaded(state, "nexus-node")
     code, output = run_cli(state, "plan", "available", "--channel", "nexus-node", "--format", "long", "--json")
     assert code == 0, output  # a content gap is not a failure
     item = payload(output)[0]

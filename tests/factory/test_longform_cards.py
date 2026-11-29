@@ -90,6 +90,28 @@ def test_motion_continues_late_in_a_long_episode(spec_long) -> None:
     assert changed > 3_000, changed
 
 
+def test_sweep_stays_behind_diagram_content(spec_long, monkeypatch) -> None:
+    """The moving accent must not wash over the bars, labels, or other diagram marks."""
+
+    line = _line("A visible diagram remains on top of the moving accent sweep.", "Readable data", 0.0, 12.0)
+    lines = [line]
+    script = _script(lines)
+
+    def solid_diagram(draw, profile, spec, kind, t, local):
+        draw.rectangle((R.PANEL_X, R.PANEL_TOP, profile.width - profile.margin, R.PANEL_BOTTOM),
+                       fill=(0, 255, 0, 255))
+
+    monkeypatch.setattr(R, "_motif", solid_diagram)
+    monkeypatch.setattr(R, "_draw_motion_ring", lambda draw, profile, spec, t: None)
+    time = R.SWEEP_PERIOD / 2
+    frame, _ = _frame(spec_long, script, lines, time)
+    span = (R.WIDTH - R.MARGIN) - R.PANEL_X
+    band_left = R.PANEL_X - 190 + 0.5 * (span + 380)
+    sample_x = int(band_left + 95)
+
+    assert frame.getpixel((sample_x, (R.PANEL_TOP + R.PANEL_BOTTOM) // 2)) == (0, 255, 0, 255)
+
+
 # ---------------------------------------------------------------- measurement
 
 def test_the_frame_reports_what_it_drew(spec_long) -> None:
