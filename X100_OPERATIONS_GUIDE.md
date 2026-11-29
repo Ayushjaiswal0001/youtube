@@ -3,6 +3,36 @@
 How to run, check, recover and publish this factory without reading the source. Commands below are
 runbook examples; read their inline safety notes before use.
 
+## Current operational status — 2026-11-29 14:59 IST
+
+This snapshot supersedes the older dated snapshots below. PR #34 merged to `main` as
+`0abdd7c6edfeea2a75c8d01ae5a9d1a711911207`; its camera-aware motion framing and evidence-card safe-area
+fixes passed post-merge CI run `46232908163` and security run `46232908158`. PR #35 merged as
+`b6ca2d77c56fe312df0b5dca2a1a9b86aaee300c`; its branch checks and post-merge main CI `46246980269` and
+security `46246980279` passed. GitHub workflow writes and identity checks for this closeout use
+`Ayushjaiswal0001` only.
+
+The Nov 28 production schedule produced one upload across six expected channel/format slots: Nexus Long
+video `aAWfxFcJlt8`, currently private with YouTube `publishAt=2026-11-29T14:30:00Z` (20:00 IST). Its
+YouTube `publishedAt` is `2026-11-28T20:41:41Z`; upload time and scheduled release time are different.
+Academic's two slots, Natkhat's two slots, and Nexus Short did not upload. Natkhat Short and Nexus Short
+failed visual gates; late release windows were skipped by policy. Do not treat a successful workflow
+conclusion as a successful six-slot production cycle.
+
+The Academic Nov 29 scheduled event was absent at the 13:32 IST check, more than 90 minutes after its
+noon release window. No manual dispatch was used. Leave that event recorded as missed and inspect the
+next scheduled windows without substituting a manual run. Natkhat and Nexus Nov 29 triggers are still ahead.
+
+Mainline production acceptance remains incomplete. One additional Nexus long-form plan is now in `main`
+as `long-nexus-kv-cache`; it has been rendered and reviewed locally. The 183.9-second
+1080p/30 fps H.264/AAC output passed factory QC with zero errors; its eight-artifact manifest verified,
+and the strict publishing gate passed 24/24. The 79-test focused content/renderer suite passed, and a fresh
+contact sheet confirms the diagram remains legible under the motion sweep. Content-availability tests also
+passed 17/17. This reserve has not been uploaded. The remaining content banks are still too limited for
+sustained daily coverage. Human review of the previews and
+listening to the audio remain owner actions. The emergency pause was tested only against isolated temporary
+state, not production, and YouTube Analytics access/performance optimization has not been verified.
+
 ---
 
 ## 1. Environment
@@ -65,9 +95,10 @@ python -m factory.cli status --channel nexus-node
 python -m factory.cli ops
 ```
 
-`publish` without `--execute` is the dry run and is the only form that should be used until the owner
-authorises uploads. It prints `status: dry_run_ok`, `upload_performed: false`, the metadata payload, the
-identity proof and the gate result.
+`publish` without `--execute` is the dry run. Scheduled publishing is authorized for the existing daily
+workflows under their release policies and gates. A manual CLI upload still needs separate owner approval
+for its exact channel, plan, and schedule. The dry run prints `status: dry_run_ok`, `upload_performed:
+false`, the metadata payload, the identity proof and the gate result.
 
 ## 3. Reading an episode's artifacts
 
@@ -230,8 +261,9 @@ env -u GITHUB_TOKEN gh workflow run "production (manual)" \
   -f channel=nexus-node -f mode=render+validate -f upload=false
 ```
 
-Never run `gh` with the ambient `GITHUB_TOKEN` on this machine: it is bound to a different account.
-Always `env -u GITHUB_TOKEN gh …`.
+Never run `gh` with an ambient `GITHUB_TOKEN` or `GH_TOKEN`; they may select a different account. Clear
+both variables, select the `Ayushjaiswal0001` credential explicitly, and verify `gh api user --jq .login`
+returns exactly `Ayushjaiswal0001` before a GitHub read or write. Stop if the identity does not match.
 
 ## 8. Troubleshooting
 
@@ -247,7 +279,8 @@ Always `env -u GITHUB_TOKEN gh …`.
 ## 9. What not to do
 
 - Do not push to `main`, force-push, or rewrite history.
-- Do not enable the daily crons or scheduled publishing without the owner.
+- The existing daily crons and gated scheduled publishing are owner-authorized. Do not disable or alter
+  their schedules, gates, or channel settings without the owner.
 - Do not print, copy or rotate the `YT_*` secrets.
 - Do not raise a QC threshold to make an episode pass. Fix the episode or fix the rule.
 - Do not run `git add .`; stage explicit paths so `pipeline_state/` never sneaks in.
